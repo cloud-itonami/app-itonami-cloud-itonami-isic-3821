@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-382-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic3821",
+  "ontologySha256": "49d1f5764a06dacb5c0dc1255796b4e9b849b997852cbda027d49ff592e27384",
+  "ontologyMetadataSha256": "eb5c3f083e281423227c6288f8d8f30b3e8db7ab344069a9f3a49c0ff8c380a7",
+  "sdkTreeSha256": "0b3ed477c133b2c72ab1ae43801d64a1ed84cdba65cadb0b085a55871d74803d",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "9388aa63a3b5fcfca4985b19b8a0e7fd691b8c19f2bf5008a287dc2022f4041d"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "c301dc484e9333da6633053d91fac189fd1e438ba4c5f422530c5ecc7f845e67"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "da00bc24cd8c7dac830d2cf9490863ea21396db80ef223fa4a4d3fba578ec024"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceTreatmentPhase.ts",
+      "sha256": "a41abd2e37e09433068fb50ad66cbe6263e91d0d85ea129b007b6c4e8bbbe80a"
+    },
+    {
+      "path": "sdk/ontology/actions/appendFacilityLogEntry.ts",
+      "sha256": "5f6534ca91f762f6b048a8f9176676bacfb46c63e9f746dd48e6d1ee9493ae4d"
+    },
+    {
+      "path": "sdk/ontology/actions/generateAdvisory.ts",
+      "sha256": "b6102f7beebe0404af48c8bed5966bdaa960646141ac6cbcb4cf28d5e4d34fab"
+    },
+    {
+      "path": "sdk/ontology/actions/logWasteIntake.ts",
+      "sha256": "44982f51874ef3599db2a610ed860278be8a2d43c41c1d0fa82541c60d29e380"
+    },
+    {
+      "path": "sdk/ontology/actions/recordGovernorDecision.ts",
+      "sha256": "b1c4375ee9e2f12943b36d4ac91d4764dec7a76aa16280b6bdb63df57ef27e79"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "7cf5d30a02f24560dd648d6438af63e1a2fd1973da5a2578338f6466ad795950"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "934a4376f52cfd5568133b79050b537a58c23638ee4c2a54b51e0a1611db96a5"
+    },
+    {
+      "path": "sdk/ontology/objects/AdvisoryRecommendation.ts",
+      "sha256": "8d53aa633dc2b72c37355f0cfe3c21d28e52a92a6b9a01e4c94db0d6ba922086"
+    },
+    {
+      "path": "sdk/ontology/objects/FacilityLogEntry.ts",
+      "sha256": "99d1931f1d794d1a35b3897d9ae4416f27d862f9339cbd96b2f92406780a78fe"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorDecision.ts",
+      "sha256": "30eb9b26fcafe51fefec83934a18f744671ac8329e40b4ce02974c01880f1823"
+    },
+    {
+      "path": "sdk/ontology/objects/TreatmentPhase.ts",
+      "sha256": "52da13b8b314888fb1ffcb510c3c5a435fbd3a824f2f3109f6cb6ad2c2c7da87"
+    },
+    {
+      "path": "sdk/ontology/objects/WasteIntakeRecord.ts",
+      "sha256": "ff9d130ac43f4f47930246ecdddd257e826d02c3d4e9761f24355fde84ceb7b2"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

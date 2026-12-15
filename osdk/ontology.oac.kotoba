@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-3821
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.wastetreatmentopscoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-3821")
+  (:iri-base "https://itonami.cloud/ns/waste-treatment-ops-coordination#")
+
+  (class :waste-treatment-ops-coordination/WasteIntakeRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:waste-treatment-ops-coordination/DomainGovernedArtifact])
+    (:primary-key :waste-treatment-ops-coordination/entityId)
+    (:required [:waste-treatment-ops-coordination/entityId :waste-treatment-ops-coordination/intakeVolumeCubicMeters :waste-treatment-ops-coordination/materialClassification :waste-treatment-ops-coordination/arrivalTimestamp :waste-treatment-ops-coordination/sourceFacilityId :waste-treatment-ops-coordination/isHazardousFlag])
+    (:invariant "WasteIntakeRecord.intakeVolumeCubicMeters must be strictly positive (> 0.0); zero or negative volumes are rejected at creation.")
+    (:meaning "Data integrity guard"))
+
+  (class :waste-treatment-ops-coordination/TreatmentPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:waste-treatment-ops-coordination/DomainGovernedArtifact])
+    (:primary-key :waste-treatment-ops-coordination/entityId)
+    (:required [:waste-treatment-ops-coordination/entityId :waste-treatment-ops-coordination/phaseName :waste-treatment-ops-coordination/phaseOrder :waste-treatment-ops-coordination/startedAt :waste-treatment-ops-coordination/completedAt :waste-treatment-ops-coordination/outputMassTons])
+    (:invariant "TreatmentPhase.phaseOrder values within a single treatment pipeline must form a contiguous, strictly increasing integer sequence with no gap")
+    (:meaning "Pipeline sequencing guard"))
+
+  (class :waste-treatment-ops-coordination/AdvisoryRecommendation
+    (:extends [:kotoba/Resource])
+    (:implements [:waste-treatment-ops-coordination/DomainGovernedArtifact])
+    (:primary-key :waste-treatment-ops-coordination/entityId)
+    (:required [:waste-treatment-ops-coordination/entityId :waste-treatment-ops-coordination/recommendationText :waste-treatment-ops-coordination/confidenceScore :waste-treatment-ops-coordination/generatedAt :waste-treatment-ops-coordination/advisorModelVersion])
+    (:invariant "AdvisoryRecommendation.confidenceScore must fall within the closed interval [0.0, 1.0]; values outside this range are rejected.")
+    (:meaning "Score validation guard"))
+
+  (class :waste-treatment-ops-coordination/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:waste-treatment-ops-coordination/DomainGovernedArtifact])
+    (:primary-key :waste-treatment-ops-coordination/entityId)
+    (:required [:waste-treatment-ops-coordination/entityId :waste-treatment-ops-coordination/decisionOutcome :waste-treatment-ops-coordination/decidedAt :waste-treatment-ops-coordination/humanApproverId :waste-treatment-ops-coordination/governorStateHash])
+    (:invariant "Once a GovernorDecision.decidedAt timestamp is set, the decisionOutcome field becomes immutable and cannot be modified; only a new decision")
+    (:meaning "Decision lifecycle guard"))
+
+  (class :waste-treatment-ops-coordination/FacilityLogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:waste-treatment-ops-coordination/DomainGovernedArtifact])
+    (:primary-key :waste-treatment-ops-coordination/entityId)
+    (:required [:waste-treatment-ops-coordination/entityId :waste-treatment-ops-coordination/eventDescription :waste-treatment-ops-coordination/loggedAt :waste-treatment-ops-coordination/operatorId :waste-treatment-ops-coordination/isRegulatoryReportable])
+    (:invariant "WasteIntakeRecord.isHazardousFlag must be false for all records in this ontology; hazardous waste intake is out of scope per the ISIC-3821 s")
+    (:meaning "Scope boundary guard"))
+
+  (relation :waste-treatment-ops-coordination/intakeFeedsTreatmentPhase
+    (:from :waste-treatment-ops-coordination/WasteIntakeRecord)
+    (:to :waste-treatment-ops-coordination/TreatmentPhase)
+    (:foreign-key :waste-treatment-ops-coordination/entityId))
+
+  (relation :waste-treatment-ops-coordination/treatmentPhaseHasAdvisory
+    (:from :waste-treatment-ops-coordination/TreatmentPhase)
+    (:to :waste-treatment-ops-coordination/AdvisoryRecommendation)
+    (:foreign-key :waste-treatment-ops-coordination/entityId))
+
+  (relation :waste-treatment-ops-coordination/advisoryInformsGovernorDecision
+    (:from :waste-treatment-ops-coordination/AdvisoryRecommendation)
+    (:to :waste-treatment-ops-coordination/GovernorDecision)
+    (:foreign-key :waste-treatment-ops-coordination/entityId))
+
+  (relation :waste-treatment-ops-coordination/governorDecisionLoggedInFacilityEntry
+    (:from :waste-treatment-ops-coordination/GovernorDecision)
+    (:to :waste-treatment-ops-coordination/FacilityLogEntry)
+    (:foreign-key :waste-treatment-ops-coordination/entityId))
+
+  (relation :waste-treatment-ops-coordination/intakeRecordedInFacilityLog
+    (:from :waste-treatment-ops-coordination/WasteIntakeRecord)
+    (:to :waste-treatment-ops-coordination/FacilityLogEntry)
+    (:foreign-key :waste-treatment-ops-coordination/entityId))
+
+  (action :waste-treatment-ops-coordination/log-waste-intake
+    (:target :waste-treatment-ops-coordination/WasteIntakeRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new waste intake record capturing volume, material classification, and arrival metadata for a non-hazardous waste delivery."))
+
+  (action :waste-treatment-ops-coordination/advance-treatment-phase
+    (:target :waste-treatment-ops-coordination/TreatmentPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a treatment phase as started or completed, recording output mass and updating the phase lifecycle."))
+
+  (action :waste-treatment-ops-coordination/generate-advisory
+    (:target :waste-treatment-ops-coordination/AdvisoryRecommendation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Produce an advisory recommendation for a treatment phase based on current intake volumes and phase throughput data."))
+
+  (action :waste-treatment-ops-coordination/record-governor-decision
+    (:target :waste-treatment-ops-coordination/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log an approve, hold, or reject decision from the WasteTreatmentOpsGovernor, including human-approval interrupt metadata."))
+
+  (action :waste-treatment-ops-coordination/append-facility-log-entry
+    (:target :waste-treatment-ops-coordination/FacilityLogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Add an immutable audit-ledger entry to the facility operational log for regulatory transparency and traceability."))
+
+)
