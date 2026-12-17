@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-3821" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-382-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.wastetreatmentopscoordination" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic3821" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic3821" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Non-Hazardous Waste Treatment & Disposal Operations Coordination" as const;
-export const ONTOLOGY_SUMMARY = "Back-office ontology for ISIC Rev.4 3821 coordinating waste intake, treatment-phase tracking, advisory routing, and governor decision cycles at non-hazardous waste facilities." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/waste-treatment-ops-coordination-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-3821 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-3821: cloud-itonami-isic-3821" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic3821ToRepositoryAnchor",
+    "fromObject": "Isic3821SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic3821ToCanonicalParent",
+    "fromObject": "Isic3821SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 8 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-3821-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,32 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "WasteIntakeRecord": "entityId",
-  "TreatmentPhase": "entityId",
-  "AdvisoryRecommendation": "entityId",
-  "GovernorDecision": "entityId",
-  "FacilityLogEntry": "entityId"
+  "Isic3821SchemeEntry": "schemeEntryId",
+  "Isic3821ConceptNode": "conceptNodeId",
+  "Isic3821CrosswalkEdge": "crosswalkEdgeId",
+  "Isic3821Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "log-waste-intake": {
-    "objectType": "WasteIntakeRecord",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic3821SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "advance-treatment-phase": {
-    "objectType": "TreatmentPhase",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic3821ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "generate-advisory": {
-    "objectType": "AdvisoryRecommendation",
-    "primaryKey": "entityId"
-  },
-  "record-governor-decision": {
-    "objectType": "GovernorDecision",
-    "primaryKey": "entityId"
-  },
-  "append-facility-log-entry": {
-    "objectType": "FacilityLogEntry",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic3821CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TreatmentPhase } from './TreatmentPhase.js';
-import type { FacilityLogEntry } from './FacilityLogEntry.js';
+import type { Isic3821SchemeEntry } from './Isic3821SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace WasteIntakeRecord {
+export namespace Isic3821Receipt {
   export type PropertyKeys =
-    | 'arrivalTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'intakeVolumeCubicMeters'
-    | 'isHazardousFlag'
-    | 'materialClassification'
-    | 'sourceFacilityId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly facilityLogEntries: FacilityLogEntry.ObjectSet;
-    readonly treatmentPhases: TreatmentPhase.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic3821SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArrivalTimestamp'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly arrivalTimestamp: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace WasteIntakeRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,27 +70,39 @@ export namespace WasteIntakeRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IntakeVolumeCubicMeters'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly intakeVolumeCubicMeters: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsHazardousFlag'
+     *   display name: 'ReceiptId'
      */
-    readonly isHazardousFlag: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'MaterialClassification'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly materialClassification: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceFacilityId'
+     *   display name: 'RootCid'
      */
-    readonly sourceFacilityId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace WasteIntakeRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<WasteIntakeRecord, WasteIntakeRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic3821Receipt, Isic3821Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WasteIntakeRecord.Props = keyof WasteIntakeRecord.Props,
-  > = $Osdk.Instance<WasteIntakeRecord, OPTIONS, K>;
+    K extends keyof Isic3821Receipt.Props = keyof Isic3821Receipt.Props,
+  > = $Osdk.Instance<Isic3821Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WasteIntakeRecord.Props = keyof WasteIntakeRecord.Props,
+    K extends keyof Isic3821Receipt.Props = keyof Isic3821Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface WasteIntakeRecord extends $ObjectTypeDefinition {
+export interface Isic3821Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'WasteIntakeRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic3821Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: WasteIntakeRecord.ObjectSet;
-    props: WasteIntakeRecord.Props;
-    linksType: WasteIntakeRecord.Links;
-    strictProps: WasteIntakeRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'WasteIntakeRecord';
-    description: 'A logged intake event at a non-hazardous waste treatment or disposal facility, capturing volume, material classification, and arrival metadata.';
-    displayName: 'Waste Intake Record';
+    objectSet: Isic3821Receipt.ObjectSet;
+    props: Isic3821Receipt.Props;
+    linksType: Isic3821Receipt.Links;
+    strictProps: Isic3821Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic3821Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-3821.';
+    displayName: 'ISIC-3821 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface WasteIntakeRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      facilityLogEntries: $ObjectMetadata.Link<FacilityLogEntry, true>;
-      treatmentPhases: $ObjectMetadata.Link<TreatmentPhase, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic3821SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ArrivalTimestamp'
+       *   display name: 'CanonicalTargetId'
        */
-      arrivalTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface WasteIntakeRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,27 +205,39 @@ export interface WasteIntakeRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntakeVolumeCubicMeters'
+       *   display name: 'OntologyVerificationState'
        */
-      intakeVolumeCubicMeters: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsHazardousFlag'
+       *   display name: 'ReceiptId'
        */
-      isHazardousFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaterialClassification'
+       *   display name: 'RepositoryAnchorId'
        */
-      materialClassification: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceFacilityId'
+       *   display name: 'RootCid'
        */
-      sourceFacilityId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface WasteIntakeRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.WasteIntakeRecord';
+    rid: 'ri.Isic3821Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const WasteIntakeRecord = {
+export const Isic3821Receipt = {
   type: 'object',
-  apiName: 'WasteIntakeRecord',
+  apiName: 'Isic3821Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.WasteIntakeRecord',
+    rid: 'ri.Isic3821Receipt',
   },
-} satisfies WasteIntakeRecord & { internalDoNotUseMetadata: { rid: string } } as WasteIntakeRecord;
+} satisfies Isic3821Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic3821Receipt;
