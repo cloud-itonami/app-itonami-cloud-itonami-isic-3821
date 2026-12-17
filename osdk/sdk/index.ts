@@ -1,21 +1,16 @@
-export {
-  advanceTreatmentPhase,
-  appendFacilityLogEntry,
-  generateAdvisory,
-  logWasteIntake,
-  recordGovernorDecision,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AdvisoryRecommendation,
-  FacilityLogEntry,
-  GovernorDecision,
-  TreatmentPhase,
-  WasteIntakeRecord,
+  RepositoryAnchor,
+  Isic3821ConceptNode,
+  Isic3821CrosswalkEdge,
+  Isic3821Receipt,
+  Isic3821SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

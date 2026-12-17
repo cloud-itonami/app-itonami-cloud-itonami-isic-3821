@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WasteIntakeRecord } from './WasteIntakeRecord.js';
-import type { AdvisoryRecommendation } from './AdvisoryRecommendation.js';
+import type { Isic3821ConceptNode } from './Isic3821ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TreatmentPhase {
+export namespace Isic3821CrosswalkEdge {
   export type PropertyKeys =
-    | 'completedAt'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'outputMassTons'
-    | 'phaseName'
-    | 'phaseOrder'
-    | 'startedAt'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly advisoryRecommendations: AdvisoryRecommendation.ObjectSet;
-    readonly sourceIntakeRecords: $SingleLinkAccessor<WasteIntakeRecord>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic3821ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,15 +58,15 @@ export namespace TreatmentPhase {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +82,33 @@ export namespace TreatmentPhase {
     /**
      *   property status: active
      *
-     *   display name: 'OutputMassTons'
+     *   display name: 'MappingRelation'
      */
-    readonly outputMassTons: $PropType['double'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly phaseName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseOrder'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly phaseOrder: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'TargetConceptCode'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace TreatmentPhase {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TreatmentPhase, TreatmentPhase.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic3821CrosswalkEdge, Isic3821CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TreatmentPhase.Props = keyof TreatmentPhase.Props,
-  > = $Osdk.Instance<TreatmentPhase, OPTIONS, K>;
+    K extends keyof Isic3821CrosswalkEdge.Props = keyof Isic3821CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic3821CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TreatmentPhase.Props = keyof TreatmentPhase.Props,
+    K extends keyof Isic3821CrosswalkEdge.Props = keyof Isic3821CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TreatmentPhase extends $ObjectTypeDefinition {
+export interface Isic3821CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TreatmentPhase';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic3821CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TreatmentPhase.ObjectSet;
-    props: TreatmentPhase.Props;
-    linksType: TreatmentPhase.Links;
-    strictProps: TreatmentPhase.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'TreatmentPhase';
-    description: 'A discrete processing phase within the waste treatment pipeline (sorting, composting, incineration-without-hazmat, landfill cell placement).';
-    displayName: 'Treatment Phase';
+    objectSet: Isic3821CrosswalkEdge.ObjectSet;
+    props: Isic3821CrosswalkEdge.Props;
+    linksType: Isic3821CrosswalkEdge.Links;
+    strictProps: Isic3821CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic3821CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-3821 concepts to external registries.';
+    displayName: 'ISIC-3821 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,30 @@ export interface TreatmentPhase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      advisoryRecommendations: $ObjectMetadata.Link<AdvisoryRecommendation, true>;
-      sourceIntakeRecords: $ObjectMetadata.Link<WasteIntakeRecord, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic3821ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,15 +193,15 @@ export interface TreatmentPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +217,33 @@ export interface TreatmentPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OutputMassTons'
+       *   display name: 'MappingRelation'
        */
-      outputMassTons: $PropertyDef<'double', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseName'
+       *   display name: 'OntologyVerificationState'
        */
-      phaseName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseOrder'
+       *   display name: 'RepositoryAnchorId'
        */
-      phaseOrder: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'TargetConceptCode'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface TreatmentPhase extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.TreatmentPhase';
+    rid: 'ri.Isic3821CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TreatmentPhase = {
+export const Isic3821CrosswalkEdge = {
   type: 'object',
-  apiName: 'TreatmentPhase',
+  apiName: 'Isic3821CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TreatmentPhase',
+    rid: 'ri.Isic3821CrosswalkEdge',
   },
-} satisfies TreatmentPhase & { internalDoNotUseMetadata: { rid: string } } as TreatmentPhase;
+} satisfies Isic3821CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic3821CrosswalkEdge;
